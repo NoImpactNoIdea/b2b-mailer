@@ -1,0 +1,366 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Revenue Radar — theme variables.
+ *
+ * Each `:root[data-theme='X']` block defines the HSL channels (space-separated:
+ * `H S% L%`) that `tailwind.config.ts` references via
+ * `hsl(var(--name) / <alpha-value>)`. Keep the SAME variable names in every
+ * block; only the values differ between themes.
+ *
+ * The default `:root` block matches `:root[data-theme='light']` so unstyled
+ * (or test) markup still gets the brand palette without a data-attribute.
+ *
+ * Adding a new theme: copy any block, rename `[data-theme='...']`, tune the
+ * values, and add the new theme name to `src/theme/themes.ts`.
+ */
+
+@layer base {
+  /* ----------------------- LIGHT (default brand canon) ----------------- */
+  :root,
+  :root[data-theme='light'] {
+    /* Soft Cream */
+    --background: 41 39% 95%;
+    /* Clean White */
+    --surface: 0 0% 100%;
+    /* Charcoal */
+    --foreground: 210 24% 16%;
+
+    /* Deep Navy */
+    --primary: 206 61% 18%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Signal Green */
+    --secondary: 154 46% 33%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Warm Amber */
+    --accent: 37 91% 55%;
+    --accent-foreground: 210 24% 16%;
+
+    /* Sand / Slate */
+    --muted: 41 22% 93%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Warm Gray */
+    --border: 40 19% 87%;
+    --input: 40 19% 87%;
+
+    /* Focus ring — primary navy */
+    --ring: 206 61% 18%;
+
+    /* Error Red */
+    --destructive: 0 73% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --radius: 0.5rem;
+  }
+
+  /* ----------------------- DARK ---------------------------------------- *
+   * Trustworthy navy-charcoal dark mode. Foreground is warm off-white so   *
+   * the brand keeps its "warm SaaS" feel and doesn't read as gamer-dark.   */
+  :root[data-theme='dark'] {
+    --background: 210 24% 9%;
+    --surface: 210 22% 13%;
+    --foreground: 40 30% 92%;
+
+    --primary: 206 65% 60%;
+    --primary-foreground: 210 24% 9%;
+
+    --secondary: 154 46% 50%;
+    --secondary-foreground: 210 24% 9%;
+
+    --accent: 37 91% 60%;
+    --accent-foreground: 210 24% 9%;
+
+    --muted: 210 18% 18%;
+    --muted-foreground: 215 18% 68%;
+
+    --border: 210 18% 22%;
+    --input: 210 18% 18%;
+    --ring: 206 65% 60%;
+
+    --destructive: 0 65% 60%;
+    --destructive-foreground: 0 0% 100%;
+  }
+
+  /* ----------------------- PLUM ---------------------------------------- *
+   * Same brand structure (revenue=green, alerts=amber) but with a plum     *
+   * primary in place of navy. Distinctive without leaving the brand.       */
+  :root[data-theme='plum'] {
+    --background: 285 40% 97%;
+    --surface: 0 0% 100%;
+    --foreground: 285 30% 14%;
+
+    --primary: 285 55% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 154 46% 33%;
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 37 91% 55%;
+    --accent-foreground: 285 30% 14%;
+
+    --muted: 285 22% 94%;
+    --muted-foreground: 285 12% 45%;
+
+    --border: 285 18% 88%;
+    --input: 285 18% 88%;
+    --ring: 285 55% 28%;
+
+    --destructive: 0 73% 50%;
+    --destructive-foreground: 0 0% 100%;
+  }
+
+  /* The page itself uses the semantic tokens so it flips automatically. */
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Smooth color transition when the theme flips. */
+  body,
+  body * {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  /*
+   * Display type — used on headings, hero, brand mark.
+   *
+   * Tailwind's `font-sans` is Inter for body text. `.font-display` reuses the
+   * same family but tightens the letter-spacing and turns on a couple of
+   * stylistic features that read as more confident at large sizes. Pair with
+   * `tracking-tight` on very large headings if you want it tighter still.
+   */
+  .font-display {
+    font-family:
+      'Inter',
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      sans-serif;
+    letter-spacing: -0.02em;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+}
+
+/*
+ * Component layer.
+ *
+ * Every utility here references the semantic Tailwind classes — never raw
+ * hex or vendor color names. That's how three themes produce three coherent
+ * UIs without changing component markup.
+ */
+@layer components {
+  /* Primary CTA — navy in light, lighter blue in dark, plum in plum. */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md bg-primary px-4 py-2
+           text-sm font-medium text-primary-foreground shadow-sm transition
+           hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring
+           focus:ring-offset-2 focus:ring-offset-background
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* Secondary CTA — outlined surface card. Use for less-important actions. */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md border border-border
+           bg-surface px-4 py-2 text-sm font-medium text-foreground shadow-sm transition
+           hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring
+           focus:ring-offset-2 focus:ring-offset-background
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* Growth / revenue CTA — signal green. Reserved for actions that map to
+     revenue (e.g. "Upgrade", "Activate campaign"). Don't use for everyday
+     buttons or you erode the green's meaning. */
+  .btn-action {
+    @apply inline-flex items-center justify-center rounded-md bg-secondary px-4 py-2
+           text-sm font-medium text-secondary-foreground shadow-sm transition
+           hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring
+           focus:ring-offset-2 focus:ring-offset-background
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* Ghost destructive — for "Cancel subscription", "Delete account", etc. */
+  .btn-destructive {
+    @apply inline-flex items-center justify-center rounded-md border border-destructive/30
+           bg-surface px-4 py-2 text-sm font-medium text-destructive shadow-sm transition
+           hover:bg-destructive hover:text-destructive-foreground
+           focus:outline-none focus:ring-2 focus:ring-destructive
+           focus:ring-offset-2 focus:ring-offset-background
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input {
+    @apply block w-full rounded-md border border-input bg-surface px-3 py-2 text-sm
+           text-foreground shadow-sm placeholder:text-muted-foreground
+           focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring;
+  }
+
+  .label {
+    @apply mb-1 block text-sm font-medium text-foreground;
+  }
+
+  .card {
+    @apply rounded-lg border border-border bg-surface p-6 shadow-card;
+  }
+
+  /* Generic muted pill (e.g. "active", "paused", "5 / 50"). */
+  .badge {
+    @apply inline-flex items-center rounded-full bg-muted px-2.5 py-0.5
+           text-xs font-medium text-muted-foreground;
+  }
+
+  /* Signal pill — amber, for "alert fired", "new signal", "radar ping". */
+  .badge-signal {
+    @apply inline-flex items-center rounded-full bg-accent px-2.5 py-0.5
+           text-xs font-medium text-accent-foreground;
+  }
+
+  /* Success / revenue pill — soft green tint, for "subscribed", "growing". */
+  .badge-success {
+    @apply inline-flex items-center rounded-full bg-secondary/15 px-2.5 py-0.5
+           text-xs font-medium text-secondary;
+  }
+
+  /* Soft section banner used for confirmation messages. */
+  .notice-success {
+    @apply rounded-md bg-secondary/10 px-3 py-2 text-sm text-secondary;
+  }
+}
+
+/*
+ * Radar animations — used by the landing-page <RadarVisual /> and by the
+ * pulsing dot inside <SignalPill />. Defined outside @layer because Tailwind
+ * does not currently let you nest @keyframes inside @layer base.
+ */
+@keyframes rr-ping {
+  0% {
+    r: 6;
+    opacity: 0.8;
+  }
+  100% {
+    r: 38;
+    opacity: 0;
+  }
+}
+
+.rr-ping {
+  animation: rr-ping 2.4s ease-out infinite;
+  transform-origin: center;
+}
+
+@keyframes rr-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.rr-pulse-dot {
+  animation: rr-pulse 1.6s ease-in-out infinite;
+}
+
+/*
+ * Auth panel entrance — fires on the centered content blocks of the
+ * split-screen <AuthCard /> when it (re)mounts on route change between
+ * /login, /register, /forgot-password, /reset-password. Subtle: a quick
+ * fade-in plus a 6px lift so the form swap reads as smooth, not jumpy.
+ *
+ * Honors prefers-reduced-motion so users with motion-sensitivity get
+ * an immediate, animation-free swap.
+ */
+@keyframes rr-auth-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rr-auth-fade {
+  animation: rr-auth-fade 220ms ease-out both;
+}
+
+/*
+ * Page entrance — used on the route content inside <MainLayout />. Lighter
+ * than the auth fade (smaller lift, faster) so navigating between dashboard
+ * / catalog / discover / account feels smooth without flashing. Honors
+ * prefers-reduced-motion below.
+ */
+@keyframes rr-page-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rr-page-fade {
+  animation: rr-page-fade 180ms ease-out both;
+}
+
+/*
+ * Card hover affordance — adds a 1px lift + slightly stronger shadow so
+ * interactive cards (catalog, dashboard) feel pressable. Pure CSS, so
+ * cards opt in by adding `rr-card-lift` rather than re-deriving the
+ * transition on every component.
+ */
+.rr-card-lift {
+  transition:
+    transform 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+
+.rr-card-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.18);
+}
+
+/*
+ * Toast entrance — short, modern lift/fade for transient global messages.
+ */
+@keyframes rr-toast-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rr-toast {
+  animation: rr-toast-in 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-auth-fade,
+  .rr-page-fade,
+  .rr-toast {
+    animation: none;
+  }
+  .rr-card-lift {
+    transition: none;
+  }
+  .rr-card-lift:hover {
+    transform: none;
+  }
+}

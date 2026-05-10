@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Title and description below mirror frontend/src/config/brand.ts. Keep
+      them in sync; this static copy is what crawlers and the browser tab
+      render before React mounts.
+    -->
+    <title>Revenue Radar — Know when local customers are most likely to need you</title>
+    <meta
+      name="description"
+      content="Revenue Radar is a signal-driven mailer platform for the trades. Roofers, plumbers, HVAC, electricians, and landscapers tell us their service area; we email the moment a buying signal fires nearby — hail strikes, freeze warnings, and more."
+    />
+
+    <!--
+      Theme bootstrap. Runs synchronously before React mounts so the page
+      paints with the right palette on first frame (no flash of wrong theme).
+
+      Order of preference: persisted choice → OS prefers-color-scheme → brand default.
+      Keep the `valid` array in sync with THEMES in src/theme/themes.ts.
+    -->
+    <script>
+      (function () {
+        try {
+          var KEY = 'rr.theme';
+          var valid = ['light', 'dark', 'plum'];
+          var stored = localStorage.getItem(KEY);
+          var theme;
+          if (stored && valid.indexOf(stored) !== -1) {
+            theme = stored;
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          ) {
+            theme = 'dark';
+          } else {
+            theme = 'light';
+          }
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+          document.documentElement.style.colorScheme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
